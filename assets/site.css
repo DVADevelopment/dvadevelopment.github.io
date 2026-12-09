@@ -1,0 +1,28 @@
+/* DVA Development public site: one small stylesheet, no external font, no script.
+   Colours chosen for contrast >= 4.5:1 on their background (WCAG AA). */
+:root{--bg:#f6f3ec;--fg:#1d2430;--muted:#4a5568;--accent:#7a4b12;--line:#d8d2c4;--warn-bg:#fff4d6;--warn-line:#b7791f;--card:#fffdf8}
+@media (prefers-color-scheme:dark){:root{--bg:#161b22;--fg:#e8e6df;--muted:#aab2bd;--accent:#e0b46a;--line:#2f3744;--warn-bg:#3a2f12;--warn-line:#c99a3a;--card:#1d242d}}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:.4rem .7rem;z-index:9}
+header.site,footer.site{max-width:48rem;margin:0 auto;padding:1rem 1.25rem}
+header.site{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line)}
+header.site .brand{font-weight:700;text-decoration:none;color:var(--fg)}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1rem;list-style:none;margin:0;padding:0}
+main{max-width:48rem;margin:0 auto;padding:1rem 1.25rem 2rem}
+h1{font-size:1.75rem;line-height:1.25;margin:1rem 0}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}
+h3{font-size:1.05rem;margin:1.25rem 0 .25rem}
+.draft{background:var(--warn-bg);border:2px solid var(--warn-line);border-radius:6px;padding:.75rem 1rem;margin:1rem 0}
+.todo{background:var(--warn-bg);border-radius:3px;padding:0 .2em;font-weight:600}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+ul.games{list-style:none;padding:0}
+ul.games li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.75rem 1rem;margin:.75rem 0}
+.meta{color:var(--muted);font-size:.9rem}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}

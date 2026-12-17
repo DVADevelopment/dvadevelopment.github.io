@@ -36,7 +36,7 @@
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/space-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=9a6ef8797f">
+<link rel="stylesheet" href="/assets/css/site.css?v=8b621de6c2">
 <script src="/assets/js/site.js?v=d06fd42535" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://dvadev.fr/#website","name":"DVA Development","alternateName":["DVA Dev","dvadev.fr"],"url":"https://dvadev.fr/","inLanguage":["fr","en"],"publisher":{"@id":"https://dvadev.fr/#organization"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://dvadev.fr/#organization","name":"DVA Development","alternateName":["DVA Dev"],"legalName":"DVA DEVELOPMENT","url":"https://dvadev.fr/","description":"An independent mobile game and app studio based in France.","logo":{"@type":"ImageObject","url":"https://dvadev.fr/assets/brand/icon-512.png","width":512,"height":512},"image":"https://dvadev.fr/assets/brand/og-image.png","email":"contact@dva.swallo.app","address":{"@type":"PostalAddress","streetAddress":"12 rue Saint-Maur","postalCode":"75011","addressLocality":"Paris","addressCountry":"FR"},"vatID":"FR67132314873","identifier":{"@type":"PropertyValue","propertyID":"SIREN","value":"132314873"}}</script>
@@ -62,8 +62,11 @@
 <main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
   <figure class="scene">
-  <img class="arch" src="/assets/img/ostrane/valley.webp" width="720" height="960" alt="" fetchpriority="high">
-  <img class="islet" src="/assets/img/ostrane/ilane.webp" width="728" height="832" alt="Ilane on a stone islet overlooking the walls of Auvelle" fetchpriority="high">
+  <picture>
+    <source media="(max-width: 899px)" srcset="/assets/img/ostrane/valley-m-600.webp 600w, /assets/img/ostrane/valley-m-900.webp 900w" sizes="100vw">
+    <img class="arch" src="/assets/img/ostrane/valley-1920.webp" srcset="/assets/img/ostrane/valley-1280.webp 1280w, /assets/img/ostrane/valley-1920.webp 1920w, /assets/img/ostrane/valley-2880.webp 2880w" sizes="min(100vw, 1920px)" width="2880" height="1440" alt="" fetchpriority="high">
+  </picture>
+  <img class="islet" src="/assets/img/ostrane/ilane-728.webp" srcset="/assets/img/ostrane/ilane-728.webp 728w, /assets/img/ostrane/ilane-1456.webp 1456w" sizes="(max-width: 899px) 78vw, min(44vw, 520px)" width="728" height="832" alt="Ilane on a stone islet overlooking the walls of Auvelle" fetchpriority="high">
 </figure>
 
   <div class="wrap hero-copy">

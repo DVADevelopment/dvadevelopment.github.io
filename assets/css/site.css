@@ -113,9 +113,9 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 .scene { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: #171325; }
 .scene .arch {
-  position: absolute; right: -1%; top: -1%; width: 82%; max-width: none; height: 102%; transform: scaleX(-1);
-  object-fit: cover; object-position: center 3%;
-  mask-image: linear-gradient(to left, transparent, #000 65%);
+  position: absolute; right: 0; top: 0; width: 100%; max-width: none; height: 100%;
+  object-fit: cover; object-position: 50% 24%;
+  mask-image: linear-gradient(90deg, transparent, #000 34%);
 }
 .scene::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
@@ -134,7 +134,11 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .game-links small { display: block; font: 400 1rem/1.4 var(--body); color: var(--muted); margin-top: 4px; }
 .game-links a:hover { background: #ffffff06; }
 .arch { display: block; object-fit: cover; }
-.scene .village { width: 65%; object-position: center 63%; transform: none; mask-image: linear-gradient(90deg, transparent, #000 44%); }
+.scene .village { width: 100%; object-position: center 63%; transform: none; mask-image: none; }
+@media (min-width: 900px) {
+  .title-hero .scene:has(.village)::before { background: linear-gradient(90deg, #12101df2 0%, #12101dd9 min(34%, 560px), #12101d66 min(52%, 860px), transparent 72%),
+    linear-gradient(0deg, var(--night), transparent 25%, transparent 84%, #17132566); }
+}
 
 /* Games and app */
 .theme-trialshift { --accent: #bdadff; }
@@ -270,7 +274,7 @@ select { appearance: none; padding-right: 40px; background: var(--deep) url("dat
 .lost { padding-block: 80px 112px; }
 .lost-code { display: flex; align-items: center; gap: 12px; font: 500 clamp(8rem, 15vw, 14rem)/1 var(--head); }
 .lost-code .arch { border-radius: 50% 50% 0 0 / 32% 32% 0 0; aspect-ratio: .64; width: .56em; overflow: hidden; }
-.lost-code img { width: 100%; height: 100%; object-fit: cover; }
+.lost-code img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; }
 .lost-grid .h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
 .lost-links { margin-top: 12px; }
 .lost-links a { text-decoration: underline; }
@@ -387,7 +391,7 @@ select { appearance: none; padding-right: 40px; background: var(--deep) url("dat
   .title-hero { padding-block: 32px 48px; }
   .title-hero:has(.scene) { padding-bottom: clamp(336px, 84vw, 510px); }
   .scene { top: auto; height: clamp(380px, 92vw, 560px); }
-  .scene .arch { width: 102%; mask-image: none; }
+  .scene .arch { right: -1%; width: 102%; object-position: 50% 30%; mask-image: none; }
   .scene::before { background: linear-gradient(var(--night), var(--night) 11%, transparent 36%, transparent 76%, var(--night)); }
   .islet { height: 78%; max-width: 90%; right: 50%; translate: 50%; }
   .game-links a { font-size: 1.125rem; gap: 12px; padding: 18px 5%; }
@@ -416,4 +420,11 @@ select { appearance: none; padding-right: 40px; background: var(--deep) url("dat
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Very wide screens: keep the designed 1920 px composition centred, fade its edges into a full-width dusk glow */
+@media (min-width: 2000px) {
+  .hero { background: radial-gradient(ellipse 60% 90% at 50% 35%, #2a2147 0%, #1d1834 45%, var(--night) 100%); }
+  .hero .scene { left: 50%; right: auto; width: 1920px; transform: translateX(-50%); background: transparent;
+    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 }
